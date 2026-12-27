@@ -89,14 +89,14 @@ html{background:#102b24;min-height:100%}
  }
  html.tabletWide241 #archiveListCol{max-height:calc(var(--el-content-height,100vh) - 100px);overflow-x:hidden;overflow-y:auto}
  html.tabletWide241 #archiveDetail{max-width:100%}
- html.tabletWide241 #archiveDetail .mcHeader{position:sticky}
+ html.tabletWide241 #archiveDetail .mcHeader{position:static}
 }
 
 /* Screen Fit: use native screen geometry only for a confirmed fullscreen iPad PWA.
    Browser tabs, split view and phones use normal responsive viewport units. */
 #screenFit241,#screenDiagnostic241{display:none}
 @media screen{
- html.tabletNative241{width:100%;height:100%;min-width:var(--el-native-width);min-height:var(--el-native-height);background:#102b24}
+ html.tabletNative241{width:var(--el-native-width);height:var(--el-native-height);min-width:var(--el-native-width);min-height:var(--el-native-height);background:#102b24}
  html.tabletNative241 body,html.tabletNative241 body.play,html.tabletNative241 body.tabletLive{
    width:var(--el-native-width);height:var(--el-native-height);
    max-width:none;max-height:none;margin:0
@@ -141,7 +141,7 @@ html{background:#102b24;min-height:100%}
 html.tabletWide241 #shotCapture .stCourt{max-width:260px}
 html.tabletWide241 #shotCapture .stActions{grid-template-columns:repeat(2,minmax(0,1fr))}
 
-</style><main id="appContent"><button id="screenFit241" type="button" class="secondary" onclick="manualScreenFit241()">Adatta schermo</button><h1>EL Tennis Analytics</h1><small>V2.4.2 Beta · Shot Tracking</small><section id="dashboard"><h2>Home</h2><div id="homeMatchCol"><div id="homeCard"></div><button id="newMatch" onclick="newPreparation()">+ Nuova partita</button></div><div id="homeAthleteCol"><h3>I tuoi atleti</h3><div id="profiles" class="grid"></div><button class="secondary" onclick="go('settings')">Gestisci profili</button></div></section><section id="homeResume" hidden></section><section id="setup"><label>Atleta<select id="player" required></select><datalist id="athleteList"></datalist></label><label>Avversario<input id="opp" list="opponents"><datalist id="opponents"></datalist></label><label>Data partita<input type="date" id="matchDate"></label><label>Tipologia<select id="kind"><option>Prova</option><option>Ufficiale</option><option>Allenamento</option></select></label><label id="eventLabel"><span id="eventTitle">Nome torneo / descrizione</span><input id="event" list="events"><datalist id="events"></datalist></label><label id="competitionLabel">Competizione<select id="competition"><option>Torneo individuale</option><option>Campionato a squadre</option><option>Amichevole</option></select></label><label id="roundLabel">Turno<select id="round"><option value="">Non specificato</option><option>Qualificazioni</option><option>Primo turno</option><option>Secondo turno</option><option>Ottavi</option><option>Quarti</option><option>Semifinale</option><option>Finale</option><option>Girone</option></select></label><label>Circolo / luogo<input id="venue"></label><label>Superficie<select id="surface"><option value="">Non specificata</option><option>Terra</option><option>Cemento</option><option>Sintetico</option><option>Erba</option></select></label><label>Campo<select id="court"><option value="">Non specificato</option><option>Outdoor</option><option>Indoor</option></select></label><label>Game per set<select id="target"><option>6</option><option>4</option></select></label><label>Regola game<select id="gold"><option value="0">Vantaggi</option><option value="1">Punto decisivo</option></select></label><label>Set decisivo<select id="super"><option value="0">Set normale</option><option value="1">Match tie-break a 10</option></select></label><label hidden>Primo servizio<select id="first"><option value="0">Atleta</option><option value="1">Avversario</option></select></label><button onclick="requestStart()">Inizia partita</button><div id="firstPrompt" hidden><h3>Chi serve per primo?</h3><div class="grid"><button id="firstA" onclick="chooseFirst(0)"></button><button id="firstB" onclick="chooseFirst(1)"></button></div><button class="secondary" onclick="$('firstPrompt').hidden=true">Annulla avvio</button></div> <button class="secondary" id="saveDraftButton" onclick="saveDraft()">Salva per dopo</button> <button class="secondary" onclick="cancelPreparation()">Annulla</button><p id="draftStatus" role="status"></p></section><section id="live" hidden><div id="score"></div><div id="liveMain" role="region" aria-label="Registrazione punti"><div id="liveService"><p id="serve"></p><button class="secondary" id="correctFirstButton" hidden onclick="correctFirst()">Cambia primo battitore</button><button id="fault" onclick="toggle()">Prima fuori</button><div id="liveTechActions" class="liveTechActions"></div><button id="shotToggle" type="button" class="secondary" onclick="stToggle()" hidden>Tracciamento colpi</button></div><div id="shotCapture" hidden></div><div class="grid" id="buttons"></div><div class="grid"><button onclick="undo()">Annulla punto</button><button onclick="finish()">Archivia partita</button></div><div id="archiveConfirm" hidden><p>Partita non conclusa. Archiviare comunque?</p><button onclick="commitArchive()">Conferma archiviazione</button> <button onclick="$('archiveConfirm').hidden=true">Annulla</button></div><button onclick="suspend()">Sospendi partita</button><div id="clock"></div><button id="liveStatsButton" onclick="toggleLiveTechnical()">Statistiche live</button></div><div id="liveSide" role="region" aria-label="Statistiche live e note"><div id="stats" hidden></div><details><summary>Note tecniche e tattiche</summary><textarea id="notes" oninput="db.active.notes=this.value;save()"></textarea></details></div></section><section id="archive"><h2>Archivio</h2><p id="status" role="status"></p><div id="resume"></div><div id="archiveBody"><div id="archiveListCol"><label>Filtro<select id="filter" onchange="render()"><option>Tutte</option><option>Prova</option><option>Ufficiale</option><option>Allenamento</option><option>Non classificata</option></select></label><button onclick="removeSelected()">Elimina selezionate</button> <button onclick="removeTests()">Elimina tutte le prove</button><div id="action"></div><div id="history"></div><div id="tabletArchiveList"></div><details><summary>Cestino</summary><div id="trash"></div></details></div><div id="archiveDetail" role="region" aria-label="Dettaglio partita" hidden></div></div></section><section id="overview" hidden><h2>Statistiche</h2><div id="overviewBody"></div></section><section id="settings" hidden><h2>Impostazioni</h2><details id="screenDiagnostic241" ontoggle="if(this.open)drawScreenDiagnostic241()"><summary>Diagnostica schermo iPad</summary><pre id="screenDiagnosticText241"></pre><button type="button" class="secondary" onclick="copyScreenDiagnostic241()">Copia diagnostica</button> <button type="button" class="secondary" onclick="manualScreenFit241()">Adatta schermo</button><p id="screenDiagnosticStatus241" role="status"></p></details><label><input type="checkbox" id="keepAwake" checked> Mantieni schermo acceso durante la partita</label><p id="wakeStatus"></p><h3>Profili privati</h3><div id="profileRows"></div><button onclick="editProfile(null)">+ Aggiungi atleta</button><div id="profileEditor" hidden><label>Nome e cognome<input id="profileName" autocomplete="off"></label><button onclick="commitProfile()">Salva atleta</button> <button class="secondary" onclick="closeProfileEditor()">Annulla</button></div><div hidden><label>Atleta 1<input id="profile1"></label><label>Atleta 2<input id="profile2"></label><label>Altri atleti (uno per riga)<textarea id="extraProfiles" rows="3"></textarea></label><button onclick="saveProfiles()">Salva profili</button></div><p id="settingsStatus" role="status"></p><h3>Backup e ripristino</h3><button onclick="showBackup()">Crea backup</button><button onclick="pasteBackup()">Ripristina backup</button><div id="textBackup" hidden><p id="backupStatus" role="status"></p><textarea id="payload" rows="8" style="background:white;color:black;-webkit-text-fill-color:black;opacity:1" spellcheck="false"></textarea><pre id="backupPreview" hidden style="white-space:pre-wrap;overflow-wrap:anywhere;user-select:text;-webkit-user-select:text;background:white;color:black;padding:8px;max-height:180px;overflow:auto"></pre><button onclick="copyBackup()">Copia backup</button> <button onclick="importText()">Conferma importazione</button></div><button onclick="backup()">Esporta backup JSON</button><label>Importa backup<input type="file" accept=".json" onchange="restore(this)"></label></section></main><nav id="nav"><button onclick="go('home')">⌂<span>Home</span></button><button onclick="matchTab()">▷<span>Partita</span></button><button onclick="go('archive')">▤<span>Archivio</span></button><button onclick="go('stats')">▥<span>Analisi</span></button><button onclick="go('settings')">⚙<span>Impostazioni</span></button></nav><script>
+</style><main id="appContent"><button id="screenFit241" type="button" class="secondary" onclick="manualScreenFit241()">Adatta schermo</button><h1>EL Tennis Analytics</h1><small>V2.4.2.1 Beta · Shot Tracking</small><section id="dashboard"><h2>Home</h2><div id="homeMatchCol"><div id="homeCard"></div><button id="newMatch" onclick="newPreparation()">+ Nuova partita</button></div><div id="homeAthleteCol"><h3>I tuoi atleti</h3><div id="profiles" class="grid"></div><button class="secondary" onclick="go('settings')">Gestisci profili</button></div></section><section id="homeResume" hidden></section><section id="setup"><label>Atleta<select id="player" required></select><datalist id="athleteList"></datalist></label><label>Avversario<input id="opp" list="opponents"><datalist id="opponents"></datalist></label><label>Data partita<input type="date" id="matchDate"></label><label>Tipologia<select id="kind"><option>Prova</option><option>Ufficiale</option><option>Allenamento</option></select></label><label id="eventLabel"><span id="eventTitle">Nome torneo / descrizione</span><input id="event" list="events"><datalist id="events"></datalist></label><label id="competitionLabel">Competizione<select id="competition"><option>Torneo individuale</option><option>Campionato a squadre</option><option>Amichevole</option></select></label><label id="roundLabel">Turno<select id="round"><option value="">Non specificato</option><option>Qualificazioni</option><option>Primo turno</option><option>Secondo turno</option><option>Ottavi</option><option>Quarti</option><option>Semifinale</option><option>Finale</option><option>Girone</option></select></label><label>Circolo / luogo<input id="venue"></label><label>Superficie<select id="surface"><option value="">Non specificata</option><option>Terra</option><option>Cemento</option><option>Sintetico</option><option>Erba</option></select></label><label>Campo<select id="court"><option value="">Non specificato</option><option>Outdoor</option><option>Indoor</option></select></label><label>Game per set<select id="target"><option>6</option><option>4</option></select></label><label>Regola game<select id="gold"><option value="0">Vantaggi</option><option value="1">Punto decisivo</option></select></label><label>Set decisivo<select id="super"><option value="0">Set normale</option><option value="1">Match tie-break a 10</option></select></label><label hidden>Primo servizio<select id="first"><option value="0">Atleta</option><option value="1">Avversario</option></select></label><button onclick="requestStart()">Inizia partita</button><div id="firstPrompt" hidden><h3>Chi serve per primo?</h3><div class="grid"><button id="firstA" onclick="chooseFirst(0)"></button><button id="firstB" onclick="chooseFirst(1)"></button></div><button class="secondary" onclick="$('firstPrompt').hidden=true">Annulla avvio</button></div> <button class="secondary" id="saveDraftButton" onclick="saveDraft()">Salva per dopo</button> <button class="secondary" onclick="cancelPreparation()">Annulla</button><p id="draftStatus" role="status"></p></section><section id="live" hidden><div id="score"></div><div id="liveMain" role="region" aria-label="Registrazione punti"><div id="liveService"><p id="serve"></p><button class="secondary" id="correctFirstButton" hidden onclick="correctFirst()">Cambia primo battitore</button><button id="fault" onclick="toggle()">Prima fuori</button><div id="liveTechActions" class="liveTechActions"></div><button id="shotToggle" type="button" class="secondary" onclick="stToggle()" hidden>Tracciamento colpi</button></div><div id="shotCapture" hidden></div><div class="grid" id="buttons"></div><div class="grid"><button onclick="undo()">Annulla punto</button><button onclick="finish()">Archivia partita</button></div><div id="archiveConfirm" hidden><p>Partita non conclusa. Archiviare comunque?</p><button onclick="commitArchive()">Conferma archiviazione</button> <button onclick="$('archiveConfirm').hidden=true">Annulla</button></div><button onclick="suspend()">Sospendi partita</button><div id="clock"></div><button id="liveStatsButton" onclick="toggleLiveTechnical()">Statistiche live</button></div><div id="liveSide" role="region" aria-label="Statistiche live e note"><div id="stats" hidden></div><details><summary>Note tecniche e tattiche</summary><textarea id="notes" oninput="db.active.notes=this.value;save()"></textarea></details></div></section><section id="archive"><h2>Archivio</h2><p id="status" role="status"></p><div id="resume"></div><div id="archiveBody"><div id="archiveListCol"><label>Filtro<select id="filter" onchange="render()"><option>Tutte</option><option>Prova</option><option>Ufficiale</option><option>Allenamento</option><option>Non classificata</option></select></label><button onclick="removeSelected()">Elimina selezionate</button> <button onclick="removeTests()">Elimina tutte le prove</button><div id="action"></div><div id="history"></div><div id="tabletArchiveList"></div><details><summary>Cestino</summary><div id="trash"></div></details></div><div id="archiveDetail" role="region" aria-label="Dettaglio partita" hidden></div></div></section><section id="overview" hidden><h2>Statistiche</h2><div id="overviewBody"></div></section><section id="settings" hidden><h2>Impostazioni</h2><details id="screenDiagnostic241" ontoggle="if(this.open)drawScreenDiagnostic241()"><summary>Diagnostica schermo iPad</summary><pre id="screenDiagnosticText241"></pre><button type="button" class="secondary" onclick="copyScreenDiagnostic241()">Copia diagnostica</button> <button type="button" class="secondary" onclick="manualScreenFit241()">Adatta schermo</button><p id="screenDiagnosticStatus241" role="status"></p></details><label><input type="checkbox" id="keepAwake" checked> Mantieni schermo acceso durante la partita</label><p id="wakeStatus"></p><h3>Profili privati</h3><div id="profileRows"></div><button onclick="editProfile(null)">+ Aggiungi atleta</button><div id="profileEditor" hidden><label>Nome e cognome<input id="profileName" autocomplete="off"></label><button onclick="commitProfile()">Salva atleta</button> <button class="secondary" onclick="closeProfileEditor()">Annulla</button></div><div hidden><label>Atleta 1<input id="profile1"></label><label>Atleta 2<input id="profile2"></label><label>Altri atleti (uno per riga)<textarea id="extraProfiles" rows="3"></textarea></label><button onclick="saveProfiles()">Salva profili</button></div><p id="settingsStatus" role="status"></p><h3>Backup e ripristino</h3><button onclick="showBackup()">Crea backup</button><button onclick="pasteBackup()">Ripristina backup</button><div id="textBackup" hidden><p id="backupStatus" role="status"></p><textarea id="payload" rows="8" style="background:white;color:black;-webkit-text-fill-color:black;opacity:1" spellcheck="false"></textarea><pre id="backupPreview" hidden style="white-space:pre-wrap;overflow-wrap:anywhere;user-select:text;-webkit-user-select:text;background:white;color:black;padding:8px;max-height:180px;overflow:auto"></pre><button onclick="copyBackup()">Copia backup</button> <button onclick="importText()">Conferma importazione</button></div><button onclick="backup()">Esporta backup JSON</button><label>Importa backup<input type="file" accept=".json" onchange="restore(this)"></label></section></main><nav id="nav"><button onclick="go('home')">⌂<span>Home</span></button><button onclick="matchTab()">▷<span>Partita</span></button><button onclick="go('archive')">▤<span>Archivio</span></button><button onclick="go('stats')">▥<span>Analisi</span></button><button onclick="go('settings')">⚙<span>Impostazioni</span></button></nav><script>
 const $=id=>document.getElementById(id);let db={matches:[],active:null};try{db=JSON.parse(localStorage.getItem('el-v1'))||db}catch{}let fault=false;const types=['Punto generico','Ace','Doppio fallo','Diritto vincente','Rovescio vincente','Volée / smash vincente','Errore gratuito diritto','Errore gratuito rovescio','Errore forzato','Volée vincente','Smash vincente','Errore a rete','Palla fuori (lungo/largo)'];function save(){try{localStorage.setItem('el-v1',JSON.stringify(db));return true}catch{$('status').textContent='Salvataggio locale non disponibile: esporta un backup.';return false}}function start(){if(db.active)return;db.active={id:Date.now(),date:new Date().toISOString(),player:$('player').value,opp:$('opp').value||'Avversario',event:$('event').value,target:+$('target').value,gold:+$('gold').value,super:+$('super').value,first:+$('first').value,points:[]};fault=false;save();render()}function calc(m){let g=[0,0],p=[0,0],sets=[0,0],scores=[],server=m.first,tbStart=server,done=false;for(const e of m.points){if(done)break;let i=e.w,superTB=m.super&&sets[0]===1&&sets[1]===1,tb=superTB||g.every(x=>x===m.target);p[i]++;if(tb){if(p[i]>=(superTB?10:7)&&p[i]-p[1-i]>=2){if(superTB)scores.push('['+p.join('-')+']');else{g[i]++;scores.push(g.join('-'))}sets[i]++;g=[0,0];p=[0,0];server=1-tbStart;tbStart=server}else{let n=p[0]+p[1];server=n%4===1||n%4===2?1-tbStart:tbStart}}else if(p[i]>=4&&(p[i]-p[1-i]>=2||m.gold)){g[i]++;p=[0,0];server=1-server;tbStart=server;if(g[i]>=m.target&&g[i]-g[1-i]>=2){scores.push(g.join('-'));sets[i]++;g=[0,0]}}done=sets.some(x=>x===2)}let tb=(m.super&&sets.every(x=>x===1))||g.every(x=>x===m.target);let labels=tb?p:p.every(x=>x>=3)?(p[0]===p[1]?['40','40']:p[0]>p[1]?['AD','40']:['40','AD']):p.map(x=>['0','15','30','40'][Math.min(x,3)]);return {g,p,sets,scores,server,done,labels}}
 function add(w,t){let m=db.active,s=calc(m);if(s.done)return;if(t===1&&w!==s.server||t===2&&w===s.server)return;let point={w,t,server:s.server,second:fault||t===2,at:Date.now()},draft=m.shotDraft,oldFault=fault;stTake(m,point);m.points.push(point);fault=false;if(!save()){m.points.pop();if(draft!==undefined)m.shotDraft=draft;fault=oldFault;alert("Punto non salvato.");}render()}function toggle(){fault=!fault;render()}function undo(){db.active.points.pop();fault=false;save();render()}function metrics(m){let rows=[];for(let i=0;i<2;i++){let p=m.points,sv=p.filter(e=>e.server===i),f=sv.filter(e=>!e.second),sec=sv.filter(e=>e.second),pct=(a,b)=>b?Math.round(a/b*100)+'%':'—';rows.push([p.filter(e=>e.w===i).length,pct(f.length,sv.length),pct(f.filter(e=>e.w===i).length,f.length),pct(sec.filter(e=>e.w===i).length,sec.length),p.filter(e=>e.t===1&&e.w===i).length,p.filter(e=>e.t===2&&e.w!==i).length,p.filter(e=>[3,4,5,9,10].includes(e.t)&&e.w===i).length,p.filter(e=>([6,7,11,12].includes(e.t))&&e.w!==i).length,p.filter(e=>e.t===8&&e.w!==i).length])}return rows}const names=['Punti vinti','Prime in campo','Punti vinti sulla prima','Punti vinti sulla seconda','Ace','Doppi falli','Vincenti','Errori gratuiti','Errori forzati'];function table(m){let r=metrics(m);return '<table><tr><th>Statistica</th><th>Atleta</th><th>Avv.</th></tr>'+names.map((n,i)=>`<tr><td>${n}</td><td>${r[0][i]}</td><td>${r[1][i]}</td></tr>`).join('')+'</table>'}function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}function render(){let m=db.active;$('setup').hidden=!!m;$('live').hidden=!m;if(m){let s=calc(m);$('score').innerHTML=esc(m.player)+' — '+esc(m.opp)+'<br>'+s.scores.join(' / ')+'<br>Game '+s.g.join(' : ')+' · '+s.labels.join(' : ');$('serve').textContent=s.done?'Partita conclusa':'Servizio: '+[m.player,m.opp][s.server];$('fault').textContent=fault?'Seconda di servizio (annulla)':'Prima fuori';$('fault').disabled=s.done;$('buttons').innerHTML='';for(let t=0;t<types.length;t++){if(t===5)continue;for(let i=0;i<2;i++){let w=([6,7,8,11,12].includes(t))||t===2?1-i:i,b=document.createElement('button');b.textContent=(i===0?m.player:'Avv.')+' · '+(t===1&&fault?'Ace sulla seconda':types[t]);b.className=w?'loss':'';b.disabled=s.done||(t===1&&i!==s.server)||(t===2&&i!==s.server);b.onclick=()=>add(w,t);$('buttons').append(b)}}$('stats').innerHTML=table(m)}$('history').innerHTML=db.matches.map((m,i)=>`<details><summary>${esc(m.player)} – ${esc(m.opp)} · ${calc(m).scores.join(' / ')||'Incompleta'}</summary>${table(m)}<button onclick="csv(${i})">Esporta CSV</button></details>`).join('')||'Nessuna partita'}function finish(){if(!db.active)return;if(!calc(db.active).done){$('archiveConfirm').hidden=false;return}commitArchive()}function commitArchive(){if(!db.active)return;db.active.ended=Date.now();db.matches.push(db.active);db.active=null;fault=false;$('archiveConfirm').hidden=true;let ok=save();render();$('status').textContent=ok?'Partita archiviata e salvata in memoria locale.':'Partita archiviata solo in memoria temporanea: esporta un backup.';$('status').scrollIntoView({block:'center'})}function download(name,data,type){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}function backup(){download('EL-tennis-backup.json',JSON.stringify(db),'application/json')}async function restore(el){try{let x=JSON.parse(await el.files[0].text());if(!Array.isArray(x.matches)||!x.matches.every(m=>Array.isArray(m.points)&&m.id))throw Error();for(let m of x.matches)if(!db.matches.some(a=>a.id===m.id))db.matches.push(m);if(!db.active&&x.active&&Array.isArray(x.active.points))db.active=x.active;save();render()}catch{$('status').textContent='Backup non valido'}}function csv(i){let m=db.matches[i],r=metrics(m);download('EL-report-'+m.id+'.csv','\ufeffStatistica;Atleta;Avversario\n'+names.map((n,j)=>[n,r[0][j],r[1][j]].join(';')).join('\n'),'text/csv;charset=utf-8')}
 const baseMetrics=metrics,baseRender=render;
@@ -676,7 +676,9 @@ if(!Array.isArray(db.athleteDetails))db.athleteDetails=[];
 const appContent241=$('appContent'),viewportRoot241=document.documentElement;
 const viewportMeta241=document.querySelector('meta[name=viewport]');
 const viewportDefault241='width=device-width,initial-scale=1,shrink-to-fit=no';
-let tabletFrame241=false,tabletWide241=false,fullNative241=false,nativeGeometry241=null,screenMode241='viewport',lastNativeAngle241=null,orientationPending241=false,resetScaleUntil241=0,metaReleaseAngle241=null;
+let tabletFrame241=false,tabletWide241=false,fullNative241=false,nativeGeometry241=null,screenMode241='viewport',lastNativeAngle241=null,orientationPending241=false,resetScaleUntil241=0;
+let orientationSignals2421=null,screenRotates2421=false,narrowSince2421=null,narrowWidth2421=null,orientationSource2421="—",lastOrientationEvent2421=0;
+let retrySince2421=null,retryAttempts2421=0,lastRetry2421=0,retryActive2421=false,retryHealthySince2421=null,lastTouch2421=0;
 const nativeInsets241={portrait:null,landscape:null};
 function iPadInstalled241(){
  const n=window.navigator;
@@ -687,11 +689,29 @@ function nativeScreen241(){
  if(!iPadInstalled241())return null;
  const sc=window.screen,short=Math.min(sc.width,sc.height),long=Math.max(sc.width,sc.height);
  if(!Number.isFinite(short)||!Number.isFinite(long)||short<700||long<900)return null;
- // Legacy angle is supported on the older iPadOS standalone WebKit.
- let landscape=null;
- if(typeof window.orientation==='number'&&Number.isFinite(window.orientation))landscape=Math.abs(window.orientation)%180===90;
- else if(typeof sc.orientation?.type==='string')landscape=sc.orientation.type.startsWith('landscape');
+ const legacy=typeof window.orientation==='number'&&Number.isFinite(window.orientation)?Math.abs(window.orientation)%180===90:null;
+ const modern=typeof sc.orientation?.type==='string'&&/^(landscape|portrait)/.test(sc.orientation.type)?sc.orientation.type.startsWith('landscape'):null;
+ const raw=sc.width>sc.height;
+ const prev=orientationSignals2421;
+ if(prev&&prev.raw!==raw&&near241(prev.short,short)&&near241(prev.long,long))screenRotates2421=true;
+ const changedLegacy=prev&&legacy!==null&&legacy!==prev.legacy;
+ const changedModern=prev&&modern!==null&&modern!==prev.modern;
+ let landscape=null,source='—';
+ // Two APIs may report the rotation at different instants. Prefer the
+ // signal that actually changed; never switch back just because the other is late.
+ if(screenRotates2421&&prev&&prev.raw!==raw&&!changedLegacy&&!changedModern){landscape=raw;source='schermo ruotato'}
+ else if(legacy!==null&&legacy===modern&&(!prev||changedLegacy||changedModern||prev.landscape===legacy||!screenRotates2421)){landscape=legacy;source='angoli concordi'}
+ else if(screenRotates2421&&prev&&prev.raw!==raw){landscape=raw;source='schermo ruotato'}
+ else if(changedModern&&!changedLegacy){landscape=modern;source='angolo moderno aggiornato'}
+ else if(changedLegacy&&!changedModern){landscape=legacy;source='angolo classico aggiornato'}
+ else if(prev&&legacy!==null&&modern!==null){landscape=prev.landscape;source='angoli in attesa'}
+ else if(screenRotates2421){landscape=raw;source='schermo'}
+ else if(modern!==null){landscape=modern;source='angolo moderno'}
+ else if(legacy!==null){landscape=legacy;source='angolo classico'}
+ else{const w=window.innerWidth,h=window.innerHeight;if((near241(w,short)&&h>=long-85)||(near241(w,long)&&h>=short-85)){landscape=w>h;source='finestra'}else return null}
  if(landscape===null)return null;
+ orientationSource2421=source;
+ orientationSignals2421={legacy,modern,raw,short,long,landscape};
  const key=landscape?'landscape':'portrait';
  return {key,landscape,short,long,width:landscape?long:short,height:landscape?short:long};
 }
@@ -705,57 +725,57 @@ function measureViewport241(){
  const vv=window.visualViewport;
  const width=window.innerWidth||document.documentElement.clientWidth||0;
  const height=window.innerHeight||document.documentElement.clientHeight||0;
- const unzoomed=!!vv&&Math.abs(vv.scale-1)<0.02;
+ const unzoomed=!vv||Math.abs(vv.scale-1)<0.02;
  const normalizedVisualWidth=vv&&vv.width>0&&vv.scale>0?Math.round(vv.width*vv.scale):width;
- const vw=unzoomed&&vv.width>0?Math.round(vv.width):width;
- const vh=unzoomed&&vv.height>0?Math.round(vv.height):height;
+ const normalizedVisualHeight=vv&&vv.height>0&&vv.scale>0?Math.round(vv.height*vv.scale):height;
+ const vw=unzoomed&&vv?.width>0?Math.round(vv.width):width;
+ const vh=unzoomed&&vv?.height>0?Math.round(vv.height):height;
  const editing=!!document.activeElement?.matches('textarea,input:not([type=checkbox]):not([type=button]):not([type=file])');
- const g=nativeScreen241();
+ const g=nativeScreen241(),now=Date.now();
  let w=width,h=height,keyboardH=0,mode='viewport',metaWidth=null;
  if(g){
    const angleChanged=lastNativeAngle241!==null&&g.key!==lastNativeAngle241;
-   const healthyWidth=near241(width,g.width)||near241(vw,g.width)||near241(normalizedVisualWidth,g.width);
-   const healthyHeights=[vh,height].filter(x=>x>=g.height-85&&x<=g.height+4);
+   const healthyWidth=near241(normalizedVisualWidth,g.width);
+   const healthyHeights=[normalizedVisualHeight].filter(x=>x>=g.height-85&&x<=g.height+4);
    const healthy=healthyWidth&&healthyHeights.length>0;
-   // Establish fullscreen only from a matching window. Preserve it across an actual
-   // rotation with stale/mixed dimensions, but never force a known narrower Split View.
-   const screenWidthLike=[width,vw,normalizedVisualWidth].some(x=>near241(x,g.short)||near241(x,g.long));
-   const explicitlyNarrow=unzoomed&&vw<g.width-32&&!near241(vw,g.short)&&!near241(vw,g.long)&&!angleChanged&&!orientationPending241;
-   if(explicitlyNarrow)fullNative241=false;
-   else if(healthy)fullNative241=true;
-   else if(!screenWidthLike)fullNative241=false;
-   else if(!fullNative241)fullNative241=false;
-   // If a real narrower multitasking window arrives without an orientation transition,
-   // prefer the viewport rather than expanding into the neighboring app.
-   else if(!healthyWidth&&!angleChanged&&!orientationPending241&&nativeGeometry241?.key===g.key&&screenMode241!=='native-recovery')fullNative241=false;
-   if(angleChanged)metaReleaseAngle241=null;
+   // A previous full-screen measurement is trusted through transient mixed geometry.
+   // Only a stable, distinctly smaller width with the correct current height suggests
+   // Split View / Stage Manager. A measured width equal to the old full-screen width
+   // is deliberately NOT sufficient evidence of a smaller window.
+   const constraint=normalizedVisualWidth<g.width-32&&!near241(normalizedVisualWidth,g.short)&&!near241(normalizedVisualWidth,g.long)&&normalizedVisualHeight>250&&normalizedVisualHeight<=g.height+85&&!angleChanged&&!orientationPending241&&!editing&&now-lastOrientationEvent2421>2400;
+   if(constraint&&!healthyWidth){
+     if(narrowSince2421===null||!near241(narrowWidth2421,normalizedVisualWidth,4)){narrowSince2421=now;narrowWidth2421=normalizedVisualWidth}
+     else if(now-narrowSince2421>=1400)fullNative241=false;
+   }else{narrowSince2421=null;narrowWidth2421=null}
+   if(healthy){fullNative241=true;narrowSince2421=null;narrowWidth2421=null}
+   if(angleChanged){retrySince2421=null;retryAttempts2421=0;retryHealthySince2421=null;lastRetry2421=0}
    lastNativeAngle241=g.key;
    if(fullNative241){
-     if(healthy&&!editing&&!angleChanged){
+     if(healthy&&!editing&&!angleChanged&&!orientationPending241&&unzoomed){
        const visible=Math.min(...healthyHeights);
        nativeInsets241[g.key]=Math.max(0,Math.round(g.height-visible));
      }
      const other=g.landscape?'portrait':'landscape';
      const inset=nativeInsets241[g.key]??nativeInsets241[other]??20;
      w=g.width;h=g.height-inset;
-     // A real keyboard may shorten the visible area. Only accept that height while editing,
-     // not after dismissal or an orientation change.
      if(editing&&!angleChanged&&!orientationPending241&&unzoomed&&near241(vw,w)&&vh>100&&vh<h-90)keyboardH=vh;
-     const stale=!near241(width,w)||(!editing&&(!near241(height,h,8)||!near241(vh,h,8)));
+     const stale=!near241(width,w)||!near241(normalizedVisualWidth,w)||(!editing&&unzoomed&&(!near241(height,h,8)||!near241(vh,h,8)));
      mode=stale?'native-recovery':'native';
-     // On stale width, reissue an orientation-specific viewport width to WebKit.
-     // Keep a previously explicit width until viewport and orientation settle.
-     const explicitMeta=viewportMeta241.content.startsWith('width=')&&!viewportMeta241.content.startsWith('width=device-width');
-     if(stale||!near241(width,w)||!near241(vw,w))metaWidth=w;
-     else if(explicitMeta){
-       if(!orientationPending241&&!stale&&metaReleaseAngle241!==g.key){metaReleaseAngle241=g.key;metaWidth=null}
-       else metaWidth=w;
-     }
+     // Keep the explicit width even when WebKit first reports a healthy frame.
+     // Returning unnecessarily to device-width can reintroduce the old viewport.
+     metaWidth=w;
      nativeGeometry241={...g,h,inset,reportedW:width,reportedH:height,visualW:vw,visualH:vh};
-   } else nativeGeometry241=null;
+     if(stale&&!editing&&unzoomed&&!constraint){
+       retryHealthySince2421=null;
+       if(retrySince2421===null)retrySince2421=now;
+     }else{
+       retrySince2421=null;
+       if(!stale&&unzoomed&&!editing){if(retryHealthySince2421===null)retryHealthySince2421=now;else if(now-retryHealthySince2421>=1800)retryAttempts2421=0}
+     }
+   }else nativeGeometry241=null;
  } else {fullNative241=false;nativeGeometry241=null;lastNativeAngle241=null}
  if(!fullNative241){
-   // Ignore pinch zoom for layout breakpoints. Native viewport units handle browser chrome.
+   retrySince2421=null;retryAttempts2421=0;retryHealthySince2421=null;
    w=width;h=height;
    if(editing&&unzoomed&&near241(vw,width)&&vh>100&&vh<height-90)keyboardH=vh;
  }
@@ -776,8 +796,9 @@ function measureViewport241(){
  }
  if(keyboardH&&tabletFrame241)viewportRoot241.style.setProperty('--el-keyboard-height',keyboardH+'px');
  else viewportRoot241.style.removeProperty('--el-keyboard-height');
- setViewportMeta241(metaWidth,tabletFrame241&&Date.now()<resetScaleUntil241);
+ setViewportMeta241(metaWidth,tabletFrame241&&now<resetScaleUntil241);
 }
+
 measureViewport241();
 const tablet241={get matches(){return tabletWide241}};
 function scrollPageTop241(){if(tabletFrame241){appContent241.scrollTop=0;appContent241.scrollLeft=0}window.scrollTo(0,0)}
@@ -807,10 +828,12 @@ function drawScreenDiagnostic241(){
  const v=window.visualViewport,sc=window.screen,b=document.body.getBoundingClientRect(),nav=$('nav').getBoundingClientRect();
  const fmt=(w,h)=>Math.round(w)+' × '+Math.round(h);
  el.textContent=[
- 'EL Tennis Analytics V2.4.2',
+ 'EL Tennis Analytics V2.4.2.1',
  'Modalità: '+(iPadInstalled241()?'iPad Home Screen':'browser / altro')+' · '+screenMode241,
  'Schermo: '+fmt(sc.width,sc.height)+' · DPR '+window.devicePixelRatio,
  'Orientamento: '+String(window.orientation??'—')+' · '+String(sc.orientation?.type??'—'),
+ 'Sorgente: '+orientationSource2421+' · '+String(lastNativeAngle241??'—'),
+ 'Adattamenti automatici: '+retryAttempts2421+' · Meta: '+viewportMeta241.content,
  'Finestra: '+fmt(window.innerWidth,window.innerHeight),
  'Area visibile: '+(v?fmt(v.width,v.height)+' · scala '+v.scale.toFixed(3):'non disponibile'),
  'App: '+fmt(b.width,b.height)+' · Menu Y '+Math.round(nav.bottom),
@@ -823,20 +846,40 @@ async function copyScreenDiagnostic241(){
  try{await navigator.clipboard.writeText(t);$('screenDiagnosticStatus241').textContent='Diagnostica copiata.'}
  catch{let range=document.createRange();range.selectNodeContents($('screenDiagnosticText241'));let selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);$('screenDiagnosticStatus241').textContent='Testo selezionato: usa Copia.'}
 }
+function retryViewport2421(force=false){
+ if(!fullNative241||!nativeGeometry241||retryActive2421||document.hidden)return false;
+ const now=Date.now(),vv=window.visualViewport;
+ if(document.activeElement?.matches('textarea,input:not([type=checkbox]):not([type=button]):not([type=file])'))return false;
+ if(!force&&((vv&&Math.abs(vv.scale-1)>=.02)||retrySince2421===null||now-retrySince2421<600||retryAttempts2421>=3||now-lastRetry2421<2200||now-lastTouch2421<700))return false;
+ retryAttempts2421++;lastRetry2421=now;retryActive2421=true;
+ // Reissue device geometry, then explicitly reapply the current native width.
+ // No reload and no score mutation; wait one short interval for WebKit layout.
+ const g=nativeGeometry241;
+ setViewportMeta241(null,force);
+ setTimeout(()=>{
+   retryActive2421=false;
+   if(fullNative241&&nativeGeometry241&&nativeGeometry241.key===g.key)setViewportMeta241(nativeGeometry241.width,force&&Date.now()<resetScaleUntil241);
+   requestViewport241();
+ },90);
+ return true;
+}
 function resizeViewport241(){
  let wasFrame=tabletFrame241;
  measureViewport241();rotate241();
  if(wasFrame!==tabletFrame241)scrollPageTop241();
  if($('screenDiagnostic241').open)drawScreenDiagnostic241();
+ if(!retryActive2421&&screenMode241==='native-recovery')retryViewport2421();
 }
-function requestViewport241(){if(resizeFrame241)return;resizeFrame241=requestAnimationFrame(()=>{resizeFrame241=0;resizeViewport241()})}
+function requestViewport241(){if(resizeFrame241)return;resizeFrame241=requestAnimationFrame(()=>{resizeFrame241=0;if(!retryActive2421)resizeViewport241()})}
 function settleViewport241(){
  requestViewport241();
  resizeTimers241.forEach(clearTimeout);
- resizeTimers241=[80,240,600,1000,1600].map(ms=>setTimeout(requestViewport241,ms));
+ resizeTimers241=[80,240,600,1000,1600,2400,3500,5000].map(ms=>setTimeout(requestViewport241,ms));
 }
+
 function orientationChanged241(){
  if(iPadInstalled241()){
+   lastOrientationEvent2421=Date.now();
    orientationPending241=true;
    clearTimeout(orientationTimer241);
    orientationTimer241=setTimeout(()=>{orientationPending241=false;requestViewport241()},1800);
@@ -852,9 +895,9 @@ function manualScreenFit241(){
  clearTimeout(orientationTimer241);
  orientationTimer241=setTimeout(()=>{orientationPending241=false;requestViewport241()},1800);
  // A manual reset temporarily requests scale 1, then immediately returns to normal zoom support.
- resetScaleUntil241=Date.now()+240;
- resizeViewport241();scrollPageTop241();settleViewport241();
- setTimeout(()=>{resetScaleUntil241=0;requestViewport241()},260);
+ resetScaleUntil241=Date.now()+300;
+ resizeViewport241();retryViewport2421(true);scrollPageTop241();settleViewport241();
+ setTimeout(()=>{resetScaleUntil241=0;requestViewport241()},320);
 }
 window.addEventListener('resize',requestViewport241);
 window.addEventListener('orientationchange',orientationChanged241);
@@ -863,6 +906,10 @@ window.addEventListener('pageshow',settleViewport241);
 window.visualViewport?.addEventListener('resize',requestViewport241);
 document.addEventListener('focusout',settleViewport241);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)settleViewport241()});
+window.addEventListener('focus',settleViewport241);
+document.addEventListener('pointerdown',()=>{lastTouch2421=Date.now()},{passive:true});
+// Standalone iPad: check also when WebKit misses the final resize event.
+if(iPadInstalled241())setInterval(()=>{if(!document.hidden&&!retryActive2421)requestViewport241()},1400);
 
 
 // V2.4.2 — Shot Tracking. Coordinates are normalized to the hitter's view,
